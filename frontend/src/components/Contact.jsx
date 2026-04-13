@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 import { toast } from 'sonner';
 
 export const Contact = () => {
@@ -77,7 +77,9 @@ export const Contact = () => {
                 </div>
                 <div>
                   <div className="font-semibold text-gray-900 mb-1">Email</div>
-                  <div className="text-gray-600">contact@growthifydigital.com</div>
+                  <a href="mailto:growthifydigital.in@gmail.com" className="text-gray-600 hover:text-blue-600 transition-colors">
+                    growthifydigital.in@gmail.com
+                  </a>
                 </div>
               </div>
 
@@ -87,17 +89,9 @@ export const Contact = () => {
                 </div>
                 <div>
                   <div className="font-semibold text-gray-900 mb-1">Phone</div>
-                  <div className="text-gray-600">+1 (555) 123-4567</div>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="bg-blue-100 w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <MapPin className="w-6 h-6 text-blue-600" />
-                </div>
-                <div>
-                  <div className="font-semibold text-gray-900 mb-1">Location</div>
-                  <div className="text-gray-600">San Francisco, CA</div>
+                  <a href="tel:+918707747083" className="text-gray-600 hover:text-blue-600 transition-colors">
+                    +91 87077 47083
+                  </a>
                 </div>
               </div>
             </div>

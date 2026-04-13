@@ -3,8 +3,8 @@ import { MessageCircle, X } from 'lucide-react';
 
 export const WhatsAppButton = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const whatsappNumber = '+1234567890'; // Placeholder number
-  const message = 'Hi! I am interested in your digital services.';
+  const whatsappNumber = '+918707747083';
+  const message = 'Hi! I am interested in your digital services from Growthify Digital.';
 
   useEffect(() => {
     // Show button after a small delay for better UX
