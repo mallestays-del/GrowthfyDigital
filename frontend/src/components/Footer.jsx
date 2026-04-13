@@ -77,6 +77,11 @@ export const Footer = () => {
                 </button>
               </li>
               <li>
+                <button onClick={() => scrollToSection('blog')} className="hover:text-blue-500 transition-colors">
+                  Blog
+                </button>
+              </li>
+              <li>
                 <button onClick={() => scrollToSection('contact')} className="hover:text-blue-500 transition-colors">
                   Contact
                 </button>

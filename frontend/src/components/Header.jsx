@@ -34,6 +34,9 @@ export const Header = () => {
             <button onClick={() => scrollToSection('why-us')} className="text-gray-700 hover:text-blue-600 transition-colors">
               Why Us
             </button>
+            <button onClick={() => scrollToSection('blog')} className="text-gray-700 hover:text-blue-600 transition-colors">
+              Blog
+            </button>
             <button onClick={() => scrollToSection('contact')} className="text-gray-700 hover:text-blue-600 transition-colors">
               Contact
             </button>
@@ -64,6 +67,9 @@ export const Header = () => {
             </button>
             <button onClick={() => scrollToSection('why-us')} className="block w-full text-left text-gray-700 hover:text-blue-600 py-2">
               Why Us
+            </button>
+            <button onClick={() => scrollToSection('blog')} className="block w-full text-left text-gray-700 hover:text-blue-600 py-2">
+              Blog
             </button>
             <button onClick={() => scrollToSection('contact')} className="block w-full text-left text-gray-700 hover:text-blue-600 py-2">
               Contact

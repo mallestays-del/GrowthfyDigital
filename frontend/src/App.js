@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { Services } from './components/Services';
 import { About } from './components/About';
 import { WhyChooseUs } from './components/WhyChooseUs';
+import { Blog } from './components/Blog';
 import { FreeOffer } from './components/FreeOffer';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
@@ -21,6 +22,7 @@ function App() {
       <Services />
       <About />
       <WhyChooseUs />
+      <Blog />
       <FreeOffer />
       <Contact />
       <Footer />
