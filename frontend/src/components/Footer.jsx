@@ -31,7 +31,7 @@ export const Footer = () => {
                 <Facebook className="w-5 h-5" />
               </a>
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/growthifydigital.in?igsh=MTA0eTR1YzltcGQ5aQ=="
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-gray-800 hover:bg-pink-600 w-10 h-10 rounded-lg flex items-center justify-center transition-colors"
