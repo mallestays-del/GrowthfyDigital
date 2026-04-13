@@ -29,7 +29,7 @@ export const Contact = () => {
     e.preventDefault();
     
     // Validation
-    if (!formData.name || !formData.email || !formData.phone || !formData.serviceType || !formData.requirement) {
+    if (!formData.name || !formData.phone || !formData.serviceType || !formData.requirement) {
       toast.error('Please fill in all required fields');
       return;
     }
@@ -63,7 +63,7 @@ ${serviceEmoji} *SERVICE REQUESTED:*
 📋 *CLIENT DETAILS:*
 
 👤 *Name:* ${formData.name}
-📧 *Email:* ${formData.email}
+${formData.email ? `📧 *Email:* ${formData.email}` : ''}
 📱 *Phone:* ${formData.phone}
 
 ━━━━━━━━━━━━━━━━━━━━━━
@@ -165,7 +165,7 @@ ${formData.requirement}
 
               <div>
                 <label htmlFor="email" className="block text-sm font-semibold text-gray-900 mb-2">
-                  Email *
+                  Email
                 </label>
                 <Input
                   id="email"
@@ -174,7 +174,6 @@ ${formData.requirement}
                   placeholder="your@email.com"
                   value={formData.email}
                   onChange={handleChange}
-                  required
                   className="w-full"
                 />
               </div>
