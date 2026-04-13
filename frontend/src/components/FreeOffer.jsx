@@ -22,7 +22,7 @@ export const FreeOffer = () => {
               </div>
               
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
-                Get a Free Website or Marketing Audit
+                Get a Free Website or Marketing Analysis
               </h2>
               
               <p className="text-lg text-blue-100 mb-8 leading-relaxed">
@@ -62,7 +62,7 @@ export const FreeOffer = () => {
                 size="lg"
                 className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-6 text-lg group w-fit"
               >
-                Claim Your Free Audit
+                Claim Your Free Analysis
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
             </div>
