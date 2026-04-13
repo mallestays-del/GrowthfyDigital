@@ -35,9 +35,32 @@ export const Contact = () => {
 
     setIsSubmitting(true);
     
-    // Simulate form submission (mock)
+    // Format WhatsApp message
+    const whatsappNumber = '+918707747083';
+    const message = `*New Enquiry from Growthify Digital Website*
+
+📝 *Enquiry Details:*
+
+👤 *Name:* ${formData.name}
+📧 *Email:* ${formData.email}
+${formData.phone ? `📱 *Phone:* ${formData.phone}` : ''}
+${formData.businessName ? `🏢 *Business Name:* ${formData.businessName}` : ''}
+
+💼 *Requirement:*
+${formData.requirement}
+
+---
+Submitted via Growthify Digital Contact Form`;
+
+    // Send to WhatsApp
+    const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
+    
+    // Open WhatsApp in new tab
+    window.open(whatsappUrl, '_blank');
+    
+    // Show success message
     setTimeout(() => {
-      toast.success('Thank you! We will contact you within 24 hours.');
+      toast.success('Thank you! Your enquiry has been sent to WhatsApp. We will contact you within 24 hours.');
       setFormData({
         name: '',
         email: '',
