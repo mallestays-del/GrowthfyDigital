@@ -2,6 +2,7 @@ import React from 'react';
 import { Card, CardContent } from './ui/card';
 import { Button } from './ui/button';
 import { Calendar, ArrowRight, User } from 'lucide-react';
+import { toast } from 'sonner';
 
 export const Blog = () => {
   const blogPosts = [
@@ -31,7 +32,7 @@ export const Blog = () => {
       excerpt: 'Stay ahead of the curve with the latest web design trends that improve user experience and increase conversions.',
       image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f',
       author: 'Priyank Singh',
-      date: 'April 5, 2026',
+      date: 'December 15, 2025',
       category: 'Web Design',
       readTime: '6 min read'
     },
@@ -41,7 +42,7 @@ export const Blog = () => {
       excerpt: 'Master social media platforms to build meaningful connections with your audience and grow your brand organically.',
       image: 'https://images.unsplash.com/photo-1557838923-2985c318be48',
       author: 'Priyank Singh',
-      date: 'April 3, 2026',
+      date: 'October 22, 2025',
       category: 'Social Media',
       readTime: '5 min read'
     },
@@ -51,7 +52,7 @@ export const Blog = () => {
       excerpt: 'Explore the benefits of mobile apps for businesses and learn when it is the right time to invest in app development.',
       image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8',
       author: 'Priyank Singh',
-      date: 'March 30, 2026',
+      date: 'August 5, 2024',
       category: 'App Development',
       readTime: '8 min read'
     },
@@ -61,11 +62,26 @@ export const Blog = () => {
       excerpt: 'Discover how marketing automation can streamline your workflows, nurture leads, and boost ROI without adding more work.',
       image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c',
       author: 'Priyank Singh',
-      date: 'March 28, 2026',
+      date: 'June 18, 2024',
       category: 'Automation',
       readTime: '6 min read'
     }
   ];
+
+  const handleReadMore = (post) => {
+    // Show toast message since we don't have individual blog pages yet
+    toast.info(`Coming Soon: "${post.title}" - Full article will be available soon!`, {
+      description: 'Meanwhile, feel free to contact us to learn more about this topic.',
+      duration: 4000
+    });
+  };
+
+  const handleViewAllArticles = () => {
+    toast.info('Blog Archive Coming Soon!', {
+      description: 'We are working on our complete blog archive. Stay tuned for more articles!',
+      duration: 3000
+    });
+  };
 
   return (
     <section id="blog" className="py-24 bg-white">
@@ -122,6 +138,7 @@ export const Blog = () => {
                   <span className="text-sm text-gray-500">{post.readTime}</span>
                   <Button
                     variant="ghost"
+                    onClick={() => handleReadMore(post)}
                     className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 group/btn p-2"
                   >
                     Read More
@@ -137,6 +154,7 @@ export const Blog = () => {
           <Button
             size="lg"
             variant="outline"
+            onClick={handleViewAllArticles}
             className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-8"
           >
             View All Articles
