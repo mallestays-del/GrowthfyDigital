@@ -11,7 +11,6 @@ export const Contact = () => {
     name: '',
     email: '',
     phone: '',
-    businessName: '',
     serviceType: '',
     requirement: ''
   });
@@ -66,7 +65,6 @@ ${serviceEmoji} *SERVICE REQUESTED:*
 👤 *Name:* ${formData.name}
 📧 *Email:* ${formData.email}
 ${formData.phone ? `📱 *Phone:* ${formData.phone}` : ''}
-${formData.businessName ? `🏢 *Business:* ${formData.businessName}` : ''}
 
 ━━━━━━━━━━━━━━━━━━━━━━
 💬 *PROJECT REQUIREMENTS:*
@@ -91,7 +89,6 @@ ${formData.requirement}
         name: '',
         email: '',
         phone: '',
-        businessName: '',
         serviceType: '',
         requirement: ''
       });
@@ -192,21 +189,6 @@ ${formData.requirement}
                   type="tel"
                   placeholder="+1 (555) 000-0000"
                   value={formData.phone}
-                  onChange={handleChange}
-                  className="w-full"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="businessName" className="block text-sm font-semibold text-gray-900 mb-2">
-                  Business Name
-                </label>
-                <Input
-                  id="businessName"
-                  name="businessName"
-                  type="text"
-                  placeholder="Your business name"
-                  value={formData.businessName}
                   onChange={handleChange}
                   className="w-full"
                 />
