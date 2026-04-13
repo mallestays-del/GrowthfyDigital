@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Mail, Phone } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -11,6 +12,7 @@ export const Contact = () => {
     email: '',
     phone: '',
     businessName: '',
+    serviceType: '',
     requirement: ''
   });
 
@@ -28,7 +30,7 @@ export const Contact = () => {
     e.preventDefault();
     
     // Validation
-    if (!formData.name || !formData.email || !formData.requirement) {
+    if (!formData.name || !formData.email || !formData.serviceType || !formData.requirement) {
       toast.error('Please fill in all required fields');
       return;
     }
@@ -45,6 +47,8 @@ export const Contact = () => {
 📧 *Email:* ${formData.email}
 ${formData.phone ? `📱 *Phone:* ${formData.phone}` : ''}
 ${formData.businessName ? `🏢 *Business Name:* ${formData.businessName}` : ''}
+
+🎯 *Service Required:* ${formData.serviceType}
 
 💼 *Requirement:*
 ${formData.requirement}
@@ -66,6 +70,7 @@ Submitted via Growthify Digital Contact Form`;
         email: '',
         phone: '',
         businessName: '',
+        serviceType: '',
         requirement: ''
       });
       setIsSubmitting(false);
@@ -201,6 +206,31 @@ Submitted via Growthify Digital Contact Form`;
                   onChange={handleChange}
                   className="w-full"
                 />
+              </div>
+
+              <div>
+                <label htmlFor="serviceType" className="block text-sm font-semibold text-gray-900 mb-2">
+                  What do you want to build? *
+                </label>
+                <Select
+                  value={formData.serviceType}
+                  onValueChange={(value) => setFormData(prev => ({ ...prev, serviceType: value }))}
+                  required
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select a service" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Website Development">Website Development</SelectItem>
+                    <SelectItem value="Landing Page Design">Landing Page Design</SelectItem>
+                    <SelectItem value="Mobile App Development (iOS/Android)">Mobile App Development (iOS/Android)</SelectItem>
+                    <SelectItem value="SEO Optimization">SEO Optimization</SelectItem>
+                    <SelectItem value="Paid Ads (Google & Facebook)">Paid Ads (Google & Facebook)</SelectItem>
+                    <SelectItem value="Marketing Automation">Marketing Automation</SelectItem>
+                    <SelectItem value="Complete Digital Package">Complete Digital Package</SelectItem>
+                    <SelectItem value="Other">Other</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
 
               <div>
