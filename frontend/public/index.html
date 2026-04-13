@@ -178,23 +178,50 @@
         <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
         <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
         <script>
-            // Remove Emergent badge after page loads
-            document.addEventListener('DOMContentLoaded', function() {
-                setTimeout(function() {
-                    const badge = document.getElementById('emergent-badge');
-                    if (badge) {
-                        badge.remove();
-                    }
-                }, 100);
-            });
-            
-            // Also try to remove it after a delay
-            setTimeout(function() {
+            // Remove Emergent badge immediately when detected
+            const removeBadge = () => {
                 const badge = document.getElementById('emergent-badge');
                 if (badge) {
                     badge.remove();
+                    return true;
                 }
-            }, 500);
+                return false;
+            };
+
+            // Try to remove on DOMContentLoaded
+            document.addEventListener('DOMContentLoaded', function() {
+                removeBadge();
+                // Keep trying for first few seconds
+                let attempts = 0;
+                const interval = setInterval(() => {
+                    if (removeBadge() || attempts++ > 20) {
+                        clearInterval(interval);
+                    }
+                }, 100);
+            });
+
+            // Also use MutationObserver to catch it when added
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    mutation.addedNodes.forEach(function(node) {
+                        if (node.id === 'emergent-badge') {
+                            node.remove();
+                        }
+                    });
+                });
+            });
+
+            // Start observing
+            if (document.body) {
+                observer.observe(document.body, { childList: true, subtree: true });
+            } else {
+                document.addEventListener('DOMContentLoaded', function() {
+                    observer.observe(document.body, { childList: true, subtree: true });
+                });
+            }
+
+            // Final cleanup after page load
+            window.addEventListener('load', removeBadge);
         </script>
     </head>
     <body>
