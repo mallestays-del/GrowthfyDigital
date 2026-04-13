@@ -7,7 +7,7 @@ export const SEO = ({
   image = "https://images.unsplash.com/photo-1573164713988-8665fc963095",
   type = "website"
 }) => {
-  const currentUrl = typeof window !== 'undefined' ? window.location.origin : "https://agency-accelerator-2.preview.emergentagent.com";
+  const currentUrl = window.location.origin;
 
   useEffect(() => {
     // Update document title
