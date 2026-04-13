@@ -37,24 +37,46 @@ export const Contact = () => {
 
     setIsSubmitting(true);
     
-    // Format WhatsApp message
+    // Format WhatsApp message with PROMINENT service type
     const whatsappNumber = '+918707747083';
-    const message = `*New Enquiry from Growthify Digital Website*
+    
+    // Service type emoji mapping for visual distinction
+    const serviceEmojis = {
+      'Website Development': '🌐',
+      'Landing Page Design': '📄',
+      'Mobile App Development (iOS/Android)': '📱',
+      'SEO Optimization': '🔍',
+      'Paid Ads (Google & Facebook)': '📊',
+      'Marketing Automation': '⚡',
+      'Complete Digital Package': '🎁',
+      'Other': '💼'
+    };
+    
+    const serviceEmoji = serviceEmojis[formData.serviceType] || '💼';
+    
+    const message = `🚨 *NEW ENQUIRY - IMMEDIATE ATTENTION* 🚨
 
-📝 *Enquiry Details:*
+━━━━━━━━━━━━━━━━━━━━━━
+${serviceEmoji} *SERVICE REQUESTED:*
+➤ *${formData.serviceType.toUpperCase()}*
+━━━━━━━━━━━━━━━━━━━━━━
+
+📋 *CLIENT DETAILS:*
 
 👤 *Name:* ${formData.name}
 📧 *Email:* ${formData.email}
 ${formData.phone ? `📱 *Phone:* ${formData.phone}` : ''}
-${formData.businessName ? `🏢 *Business Name:* ${formData.businessName}` : ''}
+${formData.businessName ? `🏢 *Business:* ${formData.businessName}` : ''}
 
-🎯 *Service Required:* ${formData.serviceType}
-
-💼 *Requirement:*
+━━━━━━━━━━━━━━━━━━━━━━
+💬 *PROJECT REQUIREMENTS:*
 ${formData.requirement}
+━━━━━━━━━━━━━━━━━━━━━━
 
----
-Submitted via Growthify Digital Contact Form`;
+⏰ *Submitted:* ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
+🌐 *Source:* Growthify Digital Website
+
+*ACTION REQUIRED: Please respond within 2 hours*`;
 
     // Send to WhatsApp
     const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
@@ -120,24 +142,6 @@ Submitted via Growthify Digital Contact Form`;
                   <a href="tel:+918707747083" className="text-gray-600 hover:text-blue-600 transition-colors">
                     +91 87077 47083
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-10">
-              <h4 className="font-semibold text-gray-900 mb-4">Business Hours</h4>
-              <div className="space-y-2 text-gray-600">
-                <div className="flex justify-between">
-                  <span>Monday - Friday:</span>
-                  <span className="font-medium">9:00 AM - 6:00 PM</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Saturday:</span>
-                  <span className="font-medium">10:00 AM - 4:00 PM</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Sunday:</span>
-                  <span className="font-medium">Closed</span>
                 </div>
               </div>
             </div>
